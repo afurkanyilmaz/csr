@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  /* Surfaces — near-black with a cool, slightly teal undertone (not pure #000) */
+  --bg: #0a0f10;
+  --bg-elevated: #0e1517;
+  --surface: #121b1d;
+  --surface-glass: rgba(231, 240, 242, 0.04);
+  --border-hairline: rgba(231, 240, 242, 0.09);
+  --border-hairline-strong: rgba(231, 240, 242, 0.16);
+
+  /* Text */
+  --fg: #e9f1f2;
+  --fg-muted: #9babaf;
+  --fg-faint: #5e7376;
+
+  /* Brand accent — "titanium" cool cyan-blue, evokes the implant material itself */
+  --titanium: #49b4c9;
+  --titanium-soft: #2e7c8c;
+  --titanium-glow: rgba(73, 180, 201, 0.18);
+
+  /* Spec-sheet amber — used ONLY for highlighted technical values & quote CTAs */
+  --spec-amber: #e8a23d;
+
+  /* WhatsApp brand green — reserved exclusively for the WhatsApp control, for recognizability */
+  --whatsapp: #25d366;
+
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-titanium: var(--titanium);
+  --color-titanium-soft: var(--titanium-soft);
+  --color-spec-amber: var(--spec-amber);
+  --color-whatsapp: var(--whatsapp);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature element: the glass "spec card" used in hero + product pages */
+.spec-card {
+  background: linear-gradient(160deg, rgba(231, 240, 242, 0.06), rgba(231, 240, 242, 0.02));
+  border: 1px solid var(--border-hairline-strong);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(231, 240, 242, 0.06) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hairline {
+  border-color: var(--border-hairline);
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  color: var(--spec-amber);
+  letter-spacing: 0.01em;
+}
+
+.container-page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle blueprint grid used behind hero / section backgrounds */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(73, 180, 201, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 201, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+::selection {
+  background: var(--titanium-glow);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--titanium);
+  outline-offset: 2px;
+}
